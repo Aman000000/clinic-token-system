@@ -45,6 +45,12 @@ app.use((req, res, next) => {
     next();
 });
 
+// Prevent caching of sensitive API responses
+app.use(["/auth", "/patients"], (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+});
+
 // API Routes
 app.use("/auth", authRoutes);
 app.use("/patients", patientRoutes);

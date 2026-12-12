@@ -82,8 +82,16 @@ const generateToken = async (now) => {
 router.post("/", authenticate, authorize("admin", "receptionist"), async (req, res) => {
 
     try {
-
         const { name, age, phone } = req.body;
+        if (
+            typeof name !== "string" ||
+            !name.trim() ||
+            name.trim().length > 100
+        ) {
+            return res.status(400).json({
+                message: "Valid patient name is required"
+            });
+        }
 
         const now = new Date();
 
@@ -104,11 +112,11 @@ router.post("/", authenticate, authorize("admin", "receptionist"), async (req, r
         res.status(201).json(patient);
 
     } catch (error) {
+        console.error(error);
 
         res.status(500).json({
-            message: error.message
+            message: "Something went wrong"
         });
-
     }
 });
 
