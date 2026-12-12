@@ -17,44 +17,44 @@ function TokenDisplay() {
 
     const announceToken = (token) => {
 
-    const message = new SpeechSynthesisUtterance(
-        `Token number ${token}, please proceed to the consultation room.`
-    );
+        const message = new SpeechSynthesisUtterance(
+            `Token number ${token}, please proceed to the consultation room.`
+        );
 
-    message.lang = "en-IN";
-    message.rate = 0.9;
-    message.pitch = 1;
-    message.volume = 1;
+        message.lang = "en-IN";
+        message.rate = 0.9;
+        message.pitch = 1;
+        message.volume = 1;
 
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(message);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(message);
 
-};
-
-    const fetchTokens = async () => {
-
-        try {
-
-            const response = await fetch(
-                "http://localhost:8000/patients/display"
-            );
-
-            if (!response.ok) {
-                throw new Error("Unable to fetch tokens");
-            }
-
-            const data = await response.json();
-
-            setTokens(data);
-            setConnected(true);
-
-        } catch (error) {
-
-            console.log(error.message);
-            setConnected(false);
-
-        }
     };
+
+   const fetchTokens = async () => {
+
+    try {
+
+        const response = await fetch(
+            "/api/patients/display"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch tokens");
+        }
+
+        const data = await response.json();
+
+        setTokens(data);
+        setConnected(true);
+
+    } catch (error) {
+
+        console.log(error.message);
+        setConnected(false);
+
+    }
+};
 
     useEffect(() => {
 
@@ -68,27 +68,27 @@ function TokenDisplay() {
 
     useEffect(() => {
 
-    if (!connected) {
-        return;
-    }
+        if (!connected) {
+            return;
+        }
 
-    if (
-        voiceEnabled &&
-        tokens.currentToken !== null &&
-        tokens.currentToken !== previousToken.current
-    ) {
+        if (
+            voiceEnabled &&
+            tokens.currentToken !== null &&
+            tokens.currentToken !== previousToken.current
+        ) {
 
-        announceToken(tokens.currentToken);
+            announceToken(tokens.currentToken);
 
-        previousToken.current = tokens.currentToken;
+            previousToken.current = tokens.currentToken;
 
-    }
+        }
 
-    if (tokens.currentToken === null) {
-        previousToken.current = null;
-    }
+        if (tokens.currentToken === null) {
+            previousToken.current = null;
+        }
 
-}, [tokens.currentToken, voiceEnabled, connected]);
+    }, [tokens.currentToken, voiceEnabled, connected]);
 
     return (
 
@@ -104,26 +104,26 @@ function TokenDisplay() {
 
             <button onClick={() => {
 
-    if (!("speechSynthesis" in window)) {
-        alert("Voice announcements are not supported");
-        return;
-    }
+                if (!("speechSynthesis" in window)) {
+                    alert("Voice announcements are not supported");
+                    return;
+                }
 
-    const message = new SpeechSynthesisUtterance(
-        "Voice announcements enabled"
-    );
+                const message = new SpeechSynthesisUtterance(
+                    "Voice announcements enabled"
+                );
 
-    window.speechSynthesis.speak(message);
+                window.speechSynthesis.speak(message);
 
-    setVoiceEnabled(true);
+                setVoiceEnabled(true);
 
-}} disabled={voiceEnabled}>
+            }} disabled={voiceEnabled}>
 
-    {voiceEnabled
-        ? "Voice Enabled"
-        : "Enable Voice Announcements"}
+                {voiceEnabled
+                    ? "Voice Enabled"
+                    : "Enable Voice Announcements"}
 
-</button>
+            </button>
 
             <div className="serving-box">
 

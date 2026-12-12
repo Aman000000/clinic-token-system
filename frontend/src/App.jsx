@@ -19,7 +19,7 @@ function App({ user, onLogout, onSessionExpired }) {
     try {
 
       const response = await authFetch(
-        "http://localhost:8000/patients",
+        "/api/patients",
         {
           method: "POST",
 
@@ -87,7 +87,7 @@ function App({ user, onLogout, onSessionExpired }) {
     try {
 
       const response = await authFetch(
-        "http://localhost:8000/patients"
+        "/api/patients"
       );
 
       if (!response.ok) {
@@ -124,7 +124,7 @@ function App({ user, onLogout, onSessionExpired }) {
     try {
 
       const response = await authFetch(
-        `http://localhost:8000/patients/${id}`,
+        `/api/patients/${id}`,
         {
           method: "PATCH",
 
@@ -167,7 +167,7 @@ function App({ user, onLogout, onSessionExpired }) {
     try {
 
       const response = await authFetch(
-        `http://localhost:8000/patients/${id}`,
+        `/api/patients/${id}`,
         {
           method: "DELETE"
         }

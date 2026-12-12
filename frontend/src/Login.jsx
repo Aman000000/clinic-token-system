@@ -19,7 +19,7 @@ function Login({ onLogin }) {
         try {
 
             const response = await fetch(
-                "http://localhost:8000/auth/login",
+                "/api/auth/login",
                 {
                     method: "POST",
 

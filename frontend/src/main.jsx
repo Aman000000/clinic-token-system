@@ -31,7 +31,7 @@ function Main() {
             try {
 
                 const response = await fetch(
-                    "http://localhost:8000/auth/me",
+                    "/api/auth/me",
                     {
                         credentials: "include",
                         signal: controller.signal
@@ -90,7 +90,7 @@ function Main() {
         try {
 
             const response = await fetch(
-                "http://localhost:8000/auth/logout",
+                "/api/auth/logout",
                 {
                     method: "POST",
                     credentials: "include"
