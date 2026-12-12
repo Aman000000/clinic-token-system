@@ -1,5 +1,5 @@
 const express = require("express");
-const Patient = require("../models/patient");
+const Patient = require("../models/Patient");
 const Counter = require("../models/counter");
 const router = express.Router();
 const {
@@ -81,19 +81,21 @@ const generateToken = async (now) => {
 // Register patient
 router.post("/", authenticate, authorize("admin", "receptionist"), async (req, res) => {
 
-    try {
-        const { name, age, phone } = req.body;
-        if (
-            typeof name !== "string" ||
-            !name.trim() ||
-            name.trim().length > 100
-        ) {
-            return res.status(400).json({
-                message: "Valid patient name is required"
-            });
-        }
+try {
 
-        const now = new Date();
+    const { name, age, phone } = req.body;
+
+    if (
+        typeof name !== "string" ||
+        !name.trim() ||
+        name.trim().length > 100
+    ) {
+        return res.status(400).json({
+            message: "Valid patient name is required"
+        });
+    }
+
+    const now = new Date();
 
         const tokenNumber = await generateToken(now);
 
