@@ -113,7 +113,21 @@ Coming soon.
 
 ## 🌐 Live Demo
 
-Deployment pending.
+- [ClinicCare Staff Dashboard](https://clinic-token-system-nine.vercel.app)
+- [Public Token Display](https://clinic-token-system-nine.vercel.app/display)
+- [Backend Server](https://clinic-token-system-byd3.onrender.com)
+
+## 🚀 Deployment
+
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+- Version Control: GitHub
+
+## 🔒 Demo Notice
+
+This application is intended for demonstration and testing.
+Please use dummy patient data only.
 
 ## 🔮 Future Enhancements
 
